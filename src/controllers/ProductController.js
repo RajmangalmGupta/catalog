@@ -46,4 +46,41 @@ export default class ProductController {
       res.status(500).json({ error: err.message });
     }
   }
+
+  // add a review to a product
+  static async addReview(req, res) {
+    try {
+      const updated = await ProductService.addReview(req.params.id, req.body);
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ error: err.message });
+    }
+  }
+
+  // decrement stock on a variant
+  static async decrementStock(req, res) {
+    try {
+      const { sku, quantity } = req.body;
+      const updated = await ProductService.decrementStock(
+        req.params.id,
+        sku,
+        quantity
+      );
+      if (!updated) return res.status(404).send('Product or variant not found/insufficient stock');
+      res.json(updated);
+    } catch (err) {
+      res.status(400).json({ error: err.message });
+    }
+  }
+
+  // return aggregated product document (avgRating calculated)
+  static async aggregated(req, res) {
+    try {
+      const result = await ProductService.getAggregated(req.params.id);
+      if (!result) return res.status(404).send('Not found');
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  }
 }

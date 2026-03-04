@@ -5,7 +5,9 @@ import mongoose from 'mongoose';
 
 const connectDB = async () => {
   try {
-    const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce';
+    // Use environment variable if set, otherwise fallback to provided Atlas connection string
+    const uri = process.env.MONGODB_URI || 'mongodb+srv://dixitarpan20:dixitarpan20@cluster0.2qyujqj.mongodb.net/?appName=Cluster0';
+    // Mongoose 7+ automatically enables the new URL parser and unified topology
     await mongoose.connect(uri);
     console.log('MongoDB connected');
   } catch (err) {

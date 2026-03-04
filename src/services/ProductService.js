@@ -21,4 +21,20 @@ export default class ProductService {
   static async listProducts(filter) {
     return ProductRepository.list(filter);
   }
+
+  // wrapper for adding a review
+  static async addReview(id, review) {
+    return ProductRepository.addReview(id, review);
+  }
+
+  // wrapper for stock decrement
+  static async decrementStock(id, sku, qty) {
+    return ProductRepository.decrementStock(id, sku, qty);
+  }
+
+  // get aggregated info for a product (includes avgRating via pipeline)
+  static async getAggregated(id) {
+    const result = await ProductRepository.aggregateWithRating(id);
+    return result[0] || null;
+  }
 }
